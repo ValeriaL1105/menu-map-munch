@@ -4,7 +4,7 @@ import { ArrowRight, Check, Clipboard, Heart, Leaf, MapPin, Menu as MenuIcon, Me
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { business, ingredients, vegetableOptions, orderMessage, products, sauces, whatsappLink, type OrderItem, type Product } from "@/lib/catalog";
-import originalLogo from "@/assets/el-senor-logo-original.png.asset.json";
+import originalLogo from "@/assets/logo-senor.png";
 
 type OrderContextValue = { customize: (product?: Product) => void; showOrder: () => void };
 const OrderContext = createContext<OrderContextValue>({ customize: () => {}, showOrder: () => {} });
@@ -33,7 +33,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const url = whatsappLink(business.whatsapp, cart);
   return <OrderContext.Provider value={{ customize, showOrder }}>
     <header className="site-header"><div className="wrap header-inner">
-      <Link to="/" className="brand" aria-label="El Señor de los Elotes, inicio" onClick={() => setMobile(false)}><img className="original-logo" src={originalLogo.url} width={173} height={116} alt="Logotipo original de El Señor de los Elotes" /></Link>
+      <Link to="/" className="brand" aria-label="El Señor de los Elotes, inicio" onClick={() => setMobile(false)}><img className="original-logo" src={originalLogo} width={173} height={116} alt="Logotipo original de El Señor de los Elotes" /></Link>
       <nav aria-label="Navegación principal" className={`nav-links ${mobile ? "open" : ""}`}>
         <Link to="/" activeProps={{ className: "active" }} activeOptions={{ exact: true }} onClick={() => setMobile(false)}>Inicio</Link>
         <Link to="/menu" activeProps={{ className: "active" }} onClick={() => setMobile(false)}>Nuestro menú</Link>
