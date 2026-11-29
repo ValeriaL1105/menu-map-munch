@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep business details and the product catalog in a browser-safe configuration module; unknown contact details and prices remain unset to avoid fabricated business data.
+- Share the order state through the root site shell; navigation must preserve the in-session cart without requiring a database.
+- Keep named content pages as separate TanStack leaf routes with their own metadata for shareable local-search pages.
+- Generate WhatsApp links from the catalog and order data only when a contact number is configured; provide order copying while the number is missing.

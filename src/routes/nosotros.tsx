@@ -1,0 +1,9 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { OrderButton } from "@/components/elotes/site";
+import { pageHead } from "@/lib/page-head";
+import elote from "@/assets/elotes-hero.jpg";
+import esquites from "@/assets/esquites.jpg";
+import verduras from "@/assets/verduras.jpg";
+import tosti from "@/assets/tostielotes.jpg";
+export const Route = createFileRoute("/nosotros")({ head: () => pageHead("Nuestra esencia | El Señor de los Elotes en Zapopan", "Tradición mexicana y antojos preparados a tu gusto. Conoce El Señor de los Elotes, en Colli Urbano, Zapopan."), component: Nosotros });
+function Nosotros() { return <><div className="page-title"><span className="eyebrow">EL SEÑOR DE LOS ELOTES</span><h1>Tradición, sabor y mucho corazón</h1></div><section className="section"><div className="wrap"><div className="story-layout"><img className="story-photo" src={elote} alt="Elotes con crema, queso y chile" width={1536} height={1024} /><div className="story-text"><span className="eyebrow text-destructive">ASÍ SE DISFRUTA EL ANTOJO</span><h2>El sabor que se disfruta en cada elote.</h2><p>En El Señor de los Elotes tenemos una gran variedad de elotes y verduras cocidas para consentir tu antojo. Elige tu preparación favorita, acompáñala con tus ingredientes preferidos y dale ese toque especial con nuestra variedad de salsas. ¡Aquí cada antojo tiene su combinación perfecta!</p><OrderButton /></div></div><div className="section-head mt-14"><span className="eyebrow">UN POQUITO DE NUESTRO SABOR</span><h2>Antojos que hablan por sí solos.</h2></div><div className="gallery">{[{ src: esquites, alt: "Elote en vaso preparado" },{ src: verduras, alt: "Verduras con crema y queso" },{ src: tosti, alt: "Tostielotes preparados" }].map(image => <img key={image.alt} src={image.src} alt={image.alt} width={1024} height={1024} loading="lazy" />)}</div></div></section></>; }
