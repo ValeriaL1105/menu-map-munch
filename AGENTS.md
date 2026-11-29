@@ -34,3 +34,4 @@ use the editor.
 - Share the order state through the root site shell; navigation must preserve the in-session cart without requiring a database.
 - Keep named content pages as separate TanStack leaf routes with their own metadata for shareable local-search pages.
 - Generate WhatsApp links from the catalog and order data only when a contact number is configured; provide order copying while the number is missing.
+- Validate contact data with a shared browser-safe schema and insert private submissions only inside a server function; acknowledge success only after storage succeeds.
