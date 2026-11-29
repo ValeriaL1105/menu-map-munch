@@ -3,8 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Clipboard, Heart, Leaf, MapPin, Menu as MenuIcon, MessageCircle, Minus, Plus, ShoppingBag, Sparkles, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { business, ingredients, orderMessage, products, sauces, whatsappLink, type OrderItem, type Product } from "@/lib/catalog";
-import mascot from "@/assets/elote-mascot.png";
+import { business, ingredients, vegetableOptions, orderMessage, products, sauces, whatsappLink, type OrderItem, type Product } from "@/lib/catalog";
+import originalLogo from "@/assets/el-senor-logo-original.png.asset.json";
 
 type OrderContextValue = { customize: (product?: Product) => void; showOrder: () => void };
 const OrderContext = createContext<OrderContextValue>({ customize: () => {}, showOrder: () => {} });
@@ -33,7 +33,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const url = whatsappLink(business.whatsapp, cart);
   return <OrderContext.Provider value={{ customize, showOrder }}>
     <header className="site-header"><div className="wrap header-inner">
-      <Link to="/" className="brand" aria-label="El Señor de los Elotes, inicio" onClick={() => setMobile(false)}><img src={mascot} width={816} height={816} alt="Elote con sombrero y bigote" /><span className="brand-text">El Señor<strong>de los Elotes</strong></span></Link>
+      <Link to="/" className="brand" aria-label="El Señor de los Elotes, inicio" onClick={() => setMobile(false)}><img className="original-logo" src={originalLogo.url} width={173} height={116} alt="Logotipo original de El Señor de los Elotes" /></Link>
       <nav aria-label="Navegación principal" className={`nav-links ${mobile ? "open" : ""}`}>
         <Link to="/" activeProps={{ className: "active" }} activeOptions={{ exact: true }} onClick={() => setMobile(false)}>Inicio</Link>
         <Link to="/menu" activeProps={{ className: "active" }} onClick={() => setMobile(false)}>Nuestro menú</Link>
@@ -53,7 +53,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <label className="field-label" htmlFor="product">¿Qué se te antoja?</label>
         <select id="product" className="field" value={productId} onChange={e => { setProductId(e.target.value); setChosen(products.find(p => p.id === e.target.value)?.ingredients ?? []); }}>{products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
         <span className="field-label">Tus ingredientes</span><div className="ingredient-grid">{ingredients.map(i => <label key={i}><input type="checkbox" checked={chosen.includes(i)} onChange={e => setChosen(e.target.checked ? [...chosen, i] : chosen.filter(c => c !== i))} />{i}</label>)}</div>
-        {product?.id === "verduras-huevo" && <p className="text-sm mt-2">Incluye huevo cocido.</p>}
+        {product?.category === "Verduras cocidas" && <><span className="field-label">Tus verduritas y complementos</span><div className="ingredient-grid">{vegetableOptions.map(i => <label key={i}><input type="checkbox" checked={chosen.includes(i)} onChange={e => setChosen(e.target.checked ? [...chosen, i] : chosen.filter(c => c !== i))} />{i}</label>)}</div></>}
         <label className="field-label" htmlFor="salsa">El toque de salsa</label><select className="field" id="salsa" value={salsa} onChange={e => setSalsa(e.target.value)}><option value="">Sin salsa</option>{sauces.map(s => <option key={s} value={s}>{s}</option>)}<option value="Consultar salsas disponibles">Consultar salsas disponibles</option></select>
         <label className="field-label">Cantidad</label><div className="quantity"><Button size="icon" variant="outline" aria-label="Reducir cantidad" disabled={quantity <= 1} onClick={() => setQuantity(Math.max(1,quantity-1))}><Minus /></Button><output aria-label="Cantidad de productos">{quantity}</output><Button size="icon" variant="outline" aria-label="Aumentar cantidad" onClick={() => setQuantity(quantity+1)}><Plus /></Button></div>
         <label className="field-label" htmlFor="comments">¿Algo más para tu antojo?</label><textarea className="field" id="comments" rows={2} placeholder="Ingredientes adicionales, preparación o comentarios…" value={comments} onChange={e => setComments(e.target.value)} />

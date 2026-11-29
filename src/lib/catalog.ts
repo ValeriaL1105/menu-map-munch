@@ -8,6 +8,7 @@ export const business = {
 export type Category = "Elotes" | "Verduras cocidas" | "Antojitos";
 export type Product = { id: string; name: string; description: string; category: Category; image: "elote" | "verduras" | "tosti"; price: number | null; ingredients: string[] };
 export const ingredients = ["Crema", "Queso", "Mayonesa", "Mantequilla", "Limón", "Sal"];
+export const vegetableOptions = ["Papa", "Chayote", "Brócoli", "Garbanzo", "Huevo cocido"];
 // Add only confirmed sauce names.
 export const sauces: string[] = [];
 export const products: Product[] = [
@@ -23,6 +24,10 @@ export const products: Product[] = [
   { id: "verduras-huevo", name: "Verduras con huevo cocido", description: "Tus verduras favoritas acompañadas de huevo cocido.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Huevo cocido"] },
   { id: "tosti", name: "Tostielotes", description: "Crujientes, cremositos y con todo el sabor del elote.", category: "Antojitos", image: "tosti", price: null, ingredients: ["Crema", "Queso"] },
   { id: "papas", name: "Papas con elote", description: "Papas, elote, crema y queso. ¡Una mezcla irresistible!", category: "Antojitos", image: "tosti", price: null, ingredients: ["Crema", "Queso"] },
+  { id: "vaso", name: "Elote en vaso", description: "Todo el sabor del elote, servido en vaso y preparado a tu gusto.", category: "Elotes", image: "elote", price: null, ingredients: [] },
+  { id: "dorielotes", name: "Dorielotes", description: "Elote con Doritos y la preparación que más se te antoje.", category: "Antojitos", image: "tosti", price: null, ingredients: [] },
+  { id: "verduras-especial", name: "Verduras especiales", description: "Papa, chayote y brócoli con tus complementos favoritos.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Papa", "Chayote", "Brócoli"] },
+  { id: "garbanzo", name: "Garbanzo", description: "Acompaña tu antojo con garbanzo.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Garbanzo"] },
 ];
 export const priceLabel = (price: number | null) => price === null ? "Consulta precio" : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(price);
 export type OrderItem = { product: string; ingredients: string[]; salsa: string; quantity: number; comments: string };
