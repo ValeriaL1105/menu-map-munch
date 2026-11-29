@@ -44,7 +44,33 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Button className="mobile-menu-toggle" size="icon" variant="ghost" aria-label={mobile ? "Cerrar menú" : "Abrir menú"} aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X /> : <MenuIcon />}</Button>
     </div></header>
     <main>{children}</main>
-    <footer className="site-footer"><div className="wrap footer-inner"><div><h3>El Señor de los Elotes</h3><p>El sabor de la tradición, preparado a tu gusto.</p><p>Colli Urbano · Zapopan, Jalisco</p></div><div className="footer-links"><Link to="/menu">Menú</Link><Link to="/nosotros">Nosotros</Link><Link to="/ubicacion">Visítanos</Link></div><span className="text-xs">Hecho con mucho sabor ♡</span></div></footer>
+    <footer className="site-footer">
+      <div className="wrap footer-inner">
+        <div>
+          <h3>El Señor de los Elotes</h3>
+          <p>El sabor de la tradición, preparado a tu gusto.</p>
+          <p>Colli Urbano · Zapopan, Jalisco</p>
+        </div>
+        <div className="footer-links">
+          <Link to="/menu">Menú</Link>
+          <Link to="/nosotros">Nosotros</Link>
+          <Link to="/ubicacion">Visítanos</Link>
+        </div>
+        <div className="flex flex-col sm:flex-row items-center gap-4 text-xs">
+          <img
+            src="/logo-cucei.png"
+            alt="Logo de CUCEI"
+            className="h-14 w-auto object-contain bg-white/90 rounded-md p-1.5"
+          />
+          <div className="space-y-1 text-center sm:text-left">
+            <p><strong>Alumno:</strong> Valeria Lizzeth Pérez Molgado</p>
+            <p><strong>Materia:</strong> Desarrollo de Aplicaciones Web en la Nube y Móviles</p>
+            <p><strong>Profesor:</strong> Mtro. Zeus</p>
+            <p><strong>Calendario:</strong> 2026-B</p>
+          </div>
+        </div>
+      </div>
+    </footer>
     <Button variant="brand" className="whatsapp-float" onClick={showOrder} aria-label="Preparar pedido por WhatsApp" title="Preparar pedido por WhatsApp"><MessageCircle /></Button>
     <Dialog open={mode !== null} onOpenChange={open => { if (!open) setMode(null); }}><DialogContent className="order-dialog">
       <DialogTitle>{mode === "customize" ? "¡Arma tu antojo!" : "Tu pedido"}</DialogTitle>
