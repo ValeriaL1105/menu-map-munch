@@ -6,13 +6,13 @@ export const business = {
   socialLinks: [] as { label: string; url: string }[],
 };
 export type Category = "Elotes" | "Verduras cocidas" | "Antojitos";
-export type Product = { id: string; name: string; description: string; category: Category; image: "elote" | "verduras" | "tosti"; price: number | null; ingredients: string[] };
+export type Product = { id: string; name: string; description: string; category: Category; image: "elote" | "verduras" | "tosti" | "especial"; price: number | null; ingredients: string[] };
 export const ingredients = ["Crema", "Queso", "Mayonesa", "Mantequilla", "Limón", "Sal"];
 export const vegetableOptions = ["Papa", "Chayote", "Brócoli", "Garbanzo", "Huevo cocido"];
 // Add only confirmed sauce names.
 export const sauces: string[] = [];
 export const products: Product[] = [
-  { id: "especial", name: "Elote especial", description: "Tu elote, tus reglas. Con los ingredientes que más se te antojen.", category: "Elotes", image: "elote", price: null, ingredients: ["Crema", "Queso"] },
+  { id: "especial", name: "Elote especial", description: "Tu elote, tus reglas. Con los ingredientes que más se te antojen.", category: "Elotes", image: "especial", price: null, ingredients: ["Crema", "Queso"] },
   { id: "amarillo", name: "Elote entero amarillo", description: "Dulce, tierno y preparado a tu gusto.", category: "Elotes", image: "elote", price: null, ingredients: [] },
   { id: "blanco", name: "Elote entero blanco", description: "El sabor de la tradición, con tu preparación favorita.", category: "Elotes", image: "elote", price: null, ingredients: [] },
   { id: "crema", name: "Elote con crema y queso", description: "La combinación clásica que siempre se antoja.", category: "Elotes", image: "elote", price: null, ingredients: ["Crema", "Queso"] },

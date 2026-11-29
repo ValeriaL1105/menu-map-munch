@@ -7,7 +7,8 @@ import { useOrder } from "./site";
 import elote from "@/assets/elotes-hero.jpg";
 import verduras from "@/assets/verduras.jpg";
 import tosti from "@/assets/tostielotes.jpg";
-const photos = { elote, verduras, tosti };
+import especialPhoto from "@/assets/elotes-especiales.jpg.asset.json";
+const photos = { elote, verduras, tosti, especial: especialPhoto.url };
 export function ProductCard({ product, photo = true }: { product: Product; photo?: boolean }) {
   const { customize } = useOrder();
   return <article className="product-card">{photo && <div className="product-photo"><img src={photos[product.image]} className={product.image} alt={product.name} loading="lazy" width={1024} height={1024} />{product.id === "especial" && <span className="product-tag">EL FAVORITO</span>}</div>}<div className="product-body"><h3>{product.name}</h3><p>{product.description}</p><div className="product-bottom"><span>{priceLabel(product.price)}</span><Button variant="outline" onClick={() => customize(product)}><Plus /> Lo quiero</Button></div></div></article>;

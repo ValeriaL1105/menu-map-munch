@@ -4,4 +4,5 @@
 - [x] Crear ubicación, presentación y metadatos locales.
 - [x] Verificar menú y pedidos en celular y computadora.
 - [x] Integrar logotipo y preparaciones reconocibles del menú original.
+- [x] Usar la foto real de elotes del negocio en "Elote especial".
 - [ ] Activar envío de WhatsApp cuando se proporcione el número (pendiente del negocio).

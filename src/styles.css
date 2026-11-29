@@ -90,6 +90,7 @@ button,a,input,textarea,select { -webkit-tap-highlight-color: transparent; }
 .product-photo { position:relative; height:218px; overflow:hidden; }
 .product-photo img { width:100%; height:100%; object-fit:cover; }
 .product-photo img.elote { object-position:85% 60%; }
+.product-photo img.especial { object-position:center 55%; }
 .product-tag { position:absolute; top:14px; left:14px; background:var(--destructive); color:var(--primary-foreground); border-radius:4px; padding:5px 10px; font-size:11px; font-weight:800; }
 .product-body { padding:22px; }
 .product-body h3 { font-size:24px; margin:0 0 9px; }
