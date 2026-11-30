@@ -4,7 +4,7 @@ import { ArrowRight, Check, Clipboard, Heart, Leaf, MapPin, Menu as MenuIcon, Me
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { business, ingredients, vegetableOptions, orderMessage, products, sauces, whatsappLink, type OrderItem, type Product } from "@/lib/catalog";
-import originalLogo from "@/assets/logo-senor.png";
+import originalLogo from "@/assets/logo-negocio.png";
 
 type OrderContextValue = { customize: (product?: Product) => void; showOrder: () => void };
 const OrderContext = createContext<OrderContextValue>({ customize: () => {}, showOrder: () => {} });
