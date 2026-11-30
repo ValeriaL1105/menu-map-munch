@@ -17,7 +17,12 @@ export type ImageKey =
   | "verduras"
   | "tosti"
   | "papas"
-  | "dorielotes";
+  | "dorielotes"
+  | "esquites"
+  | "garbanzo"
+  | "verduraCremaQueso"
+  | "verduraLimonSal"
+  | "verduraHuevo";;
 
 export type Product = {
   id: string;
@@ -42,15 +47,15 @@ export const products: Product[] = [
   { id: "mayonesa", name: "Elote con mayonesa", description: "Un clásico cremosito, preparado al momento.", category: "Elotes", image: "mayonesa", price: null, ingredients: ["Mayonesa"] },
   { id: "mantequilla", name: "Elote con mantequilla", description: "Calientito y con ese toque de mantequilla.", category: "Elotes", image: "mantequilla", price: null, ingredients: ["Mantequilla"] },
   { id: "limon", name: "Elote con limón y sal", description: "Sencillo, fresco y lleno de sabor.", category: "Elotes", image: "blanco", price: null, ingredients: ["Limón", "Sal"] },
-  { id: "verduras-limon", name: "Verduras con sal y limón", description: "Verduras cocidas con un toque fresco de limón.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Sal", "Limón"] },
-  { id: "verduras-crema", name: "Verduras con crema y queso", description: "Una combinación llena de color, sabor y antojo.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Crema", "Queso"] },
-  { id: "verduras-huevo", name: "Verduras con huevo cocido", description: "Tus verduras favoritas acompañadas de huevo cocido.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Huevo cocido"] },
+  { id: "verduras-limon", name: "Verduras con sal y limón", description: "Verduras cocidas con un toque fresco de limón.", category: "Verduras cocidas", image: "verduraLimonSal", price: null, ingredients: ["Sal", "Limón"] },
+  { id: "verduras-crema", name: "Verduras con crema y queso", description: "Una combinación llena de color, sabor y antojo.", category: "Verduras cocidas", image: "verduraCremaQueso", price: null, ingredients: ["Crema", "Queso"] },
+  { id: "verduras-huevo", name: "Verduras con huevo cocido", description: "Tus verduras favoritas acompañadas de huevo cocido.", category: "Verduras cocidas", image: "verduraHuevo", price: null, ingredients: ["Huevo cocido"] },
   { id: "tosti", name: "Tostielotes", description: "Crujientes, cremositos y con todo el sabor del elote.", category: "Antojitos", image: "tosti", price: null, ingredients: ["Crema", "Queso"] },
   { id: "papas", name: "Papas con elote", description: "Papas, elote, crema y queso. ¡Una mezcla irresistible!", category: "Antojitos", image: "papas", price: null, ingredients: ["Crema", "Queso"] },
   { id: "vaso", name: "Elote en vaso", description: "Todo el sabor del elote, servido en vaso y preparado a tu gusto.", category: "Elotes", image: "vaso", price: null, ingredients: [] },
   { id: "dorielotes", name: "Dorielotes", description: "Elote con Doritos y la preparación que más se te antoje.", category: "Antojitos", image: "dorielotes", price: null, ingredients: [] },
   { id: "verduras-especial", name: "Verduras especiales", description: "Papa, chayote y brócoli con tus complementos favoritos.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Papa", "Chayote", "Brócoli"] },
-  { id: "garbanzo", name: "Garbanzo", description: "Acompaña tu antojo con garbanzo.", category: "Verduras cocidas", image: "verduras", price: null, ingredients: ["Garbanzo"] },
+  { id: "garbanzo", name: "Garbanzo", description: "Acompaña tu antojo con garbanzo.", category: "Verduras cocidas", image: "garbanzo", price: null, ingredients: ["Garbanzo"] },
 ];
 
 export const priceLabel = (price: number | null) => price === null ? "Consulta precio" : new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(price);
