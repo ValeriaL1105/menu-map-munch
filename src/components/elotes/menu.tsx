@@ -16,6 +16,11 @@ import verduras from "@/assets/verduras.jpg";
 import tosti from "@/assets/tostielotes.jpg";
 import papas from "@/assets/papas-elote.jpg";
 import dorielotes from "@/assets/dorielotes.jpg";
+import esquites from "@/assets/esquites.jpg";
+import garbanzo from "@/assets/garbanzo.jpg";
+import verduraCremaQueso from "@/assets/verdura-crema-queso.jpg";
+import verduraLimonSal from "@/assets/verdura-limon-sal.jpg";
+import verduraHuevo from "@/assets/verdura-y-huevo.jpg";
 
 const photos: Record<ImageKey, string> = {
   especial,
@@ -29,6 +34,11 @@ const photos: Record<ImageKey, string> = {
   tosti,
   papas,
   dorielotes,
+  esquites,
+  garbanzo,
+  verduraCremaQueso,
+  verduraLimonSal,
+  verduraHuevo,
 };
 
 export function ProductCard({ product, photo = true }: { product: Product; photo?: boolean }) {
